@@ -1,0 +1,114 @@
+@baseUrl = https://cst8919-lab2-hichri.azurewebsites.net
+
+### Health check
+GET {{baseUrl}}/
+
+###
+
+### Successful login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+###
+
+### Failed login - wrong password (repeat to trigger alert)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "wrongpassword"
+}
+
+###
+
+### Failed login - unknown user
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "hacker",
+  "password": "tryingtobreak"
+}
+
+###
+
+### Failed login - missing credentials
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "",
+  "password": ""
+}
+
+###
+
+### Brute-force simulation - attempt 1
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt1"
+}
+
+###
+
+### Brute-force simulation - attempt 2
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt2"
+}
+
+###
+
+### Brute-force simulation - attempt 3
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt3"
+}
+
+###
+
+### Brute-force simulation - attempt 4
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt4"
+}
+
+###
+
+### Brute-force simulation - attempt 5
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt5"
+}
+
+###
+
+### Brute-force simulation - attempt 6 (should trigger alert)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "attempt6"
+}
